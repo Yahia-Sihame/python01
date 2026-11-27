@@ -30,7 +30,6 @@ class Plant:
         h = round(self._height, 1)
         print(f"{self.name}: {h}cm, {self._age} days old")
 
-
     def age(self, age: int = 1) -> None:
         self.set_age(self._age + age)
         self._stats.record_age()
@@ -45,7 +44,8 @@ class Plant:
 
     @classmethod
     def anonymous(cls) -> "Plant":
-        return cls("Unknown plant",0.0,0)
+        return cls("Unknown plant", 0.0, 0)
+
     class _Stats:
         def __init__(self) -> None:
             self._grow_calls: int = 0
@@ -61,10 +61,13 @@ class Plant:
 
         def record_grow(self) -> None:
             self._grow_calls += 1
+
         def record_age(self) -> None:
             self._age_calls += 1
+
         def record_show(self) -> None:
             self._show_calls += 1
+
 
 class Flower(Plant):
     def __init__(
@@ -108,10 +111,11 @@ class Tree(Plant):
         d = round(self._trunk_diameter, 1)
         print(f"Trunk diameter: {d}cm")
 
+
 class Seed(Flower):
     def __init__(self, name: str, height: float, age: int, color: str) -> None:
-        super().__init__(name,height,age,color)
-        self._seeds = 0
+        super().__init__(name, height, age, color)
+        self._seeds: int = 0
 
     def bloom(self) -> None:
         super().bloom()
@@ -121,15 +125,12 @@ class Seed(Flower):
         super().show()
         print(f"Seeds: {self._seeds}")
 
-    def age(self, age: int = 1) -> None:
-        super().age(age)
-
-
 
 def statistique(plant: Plant) -> None:
     plant._stats.show_stats(plant.name)
     if isinstance(plant, Tree):
         print(f"{plant._shade_calls} shade")
+
 
 if __name__ == "__main__":
     print("=== Garden statistics ===")
@@ -140,7 +141,7 @@ if __name__ == "__main__":
     print(f"is {days} more than a year? -> {Plant.is_older_than_year(days)}")
 
     print("=== Flower")
-    F1 = Flower("Rose",15.0,10,"red")
+    F1 = Flower("Rose", 15.0, 10, "red")
     F1.show()
     statistique(F1)
     print("[asking the rose to grow and bloom]")
@@ -150,7 +151,7 @@ if __name__ == "__main__":
     statistique(F1)
 
     print("=== Tree")
-    T1 = Tree("Oak",200.0,365,5.0)
+    T1 = Tree("Oak", 200.0, 365, 5.0)
     T1.show()
     statistique(T1)
     print("[asking the oak to produce shade]")
@@ -158,10 +159,10 @@ if __name__ == "__main__":
     statistique(T1)
 
     print("=== Seed")
-    S1 = Seed("Sunflower",80.0,45,"yellow")
+    S1 = Seed("Sunflower", 80.0, 45, "yellow")
     S1.show()
     print("[make sunflower grow, age and bloom]")
-    S1.grow(90)
+    S1.grow(90.0)
     S1.bloom()
     S1.age(20)
     S1.show()
