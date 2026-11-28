@@ -37,4 +37,3 @@ if __name__ == "__main__":
     fern = Plant("Fern", 15.0, 120)
     print("Created: ", end="")
     fern.show()
-

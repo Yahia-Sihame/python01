@@ -16,4 +16,3 @@ if __name__ == "__main__":
     p1.show()
     p2.show()
     p3.show()
-

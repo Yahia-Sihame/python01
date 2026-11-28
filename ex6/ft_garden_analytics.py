@@ -1,11 +1,33 @@
 class Plant:
+    class _Stats:
+        def __init__(self) -> None:
+            self._grow_calls: int = 0
+            self._age_calls: int = 0
+            self._show_calls: int = 0
+
+        def show_stats(self, name: str) -> None:
+            print(f"[statistics for {name}]")
+            print(
+                f"Stats: {self._grow_calls} grow, "
+                f"{self._age_calls} age, {self._show_calls} show"
+            )
+
+        def record_grow(self) -> None:
+            self._grow_calls += 1
+
+        def record_age(self) -> None:
+            self._age_calls += 1
+
+        def record_show(self) -> None:
+            self._show_calls += 1
+
     def __init__(self, name: str, height: float, age: int) -> None:
         self.name: str = name
         self._height: float = 0.0
         self._age: int = 0
+        self._stats: Plant._Stats = Plant._Stats()
         self.set_height(height)
         self.set_age(age)
-        self._stats = Plant._Stats()
 
     def get_height(self) -> float:
         return self._height
@@ -30,7 +52,6 @@ class Plant:
         h = round(self._height, 1)
         print(f"{self.name}: {h}cm, {self._age} days old")
 
-
     def age(self, age: int = 1) -> None:
         self.set_age(self._age + age)
         self._stats.record_age()
@@ -39,32 +60,17 @@ class Plant:
         self.set_height(self._height + amount)
         self._stats.record_grow()
 
+    def show_extra_stats(self) -> None:
+        pass
+
     @staticmethod
     def is_older_than_year(age: int) -> bool:
         return age > 365
 
     @classmethod
     def anonymous(cls) -> "Plant":
-        return cls("Unknown plant",0.0,0)
-    class _Stats:
-        def __init__(self) -> None:
-            self._grow_calls: int = 0
-            self._age_calls: int = 0
-            self._show_calls: int = 0
+        return cls("Unknown plant", 0.0, 0)
 
-        def show_stats(self, name: str) -> None:
-            print(f"[statistics for {name}]")
-            print(
-                f"Stats: {self._grow_calls} grow, "
-                f"{self._age_calls} age, {self._show_calls} show"
-            )
-
-        def record_grow(self) -> None:
-            self._grow_calls += 1
-        def record_age(self) -> None:
-            self._age_calls += 1
-        def record_show(self) -> None:
-            self._show_calls += 1
 
 class Flower(Plant):
     def __init__(
@@ -108,10 +114,14 @@ class Tree(Plant):
         d = round(self._trunk_diameter, 1)
         print(f"Trunk diameter: {d}cm")
 
+    def show_extra_stats(self) -> None:
+        print(f"{self._shade_calls} shade")
+
+
 class Seed(Flower):
     def __init__(self, name: str, height: float, age: int, color: str) -> None:
-        super().__init__(name,height,age,color)
-        self._seeds = 0
+        super().__init__(name, height, age, color)
+        self._seeds: int = 0
 
     def bloom(self) -> None:
         super().bloom()
@@ -125,11 +135,11 @@ class Seed(Flower):
         super().age(age)
 
 
-
 def statistique(plant: Plant) -> None:
     plant._stats.show_stats(plant.name)
-    if isinstance(plant, Tree):
-        print(f"{plant._shade_calls} shade")
+    if plant.__class__.__name__ == "Tree":
+        plant.show_extra_stats()
+
 
 if __name__ == "__main__":
     print("=== Garden statistics ===")
@@ -140,7 +150,7 @@ if __name__ == "__main__":
     print(f"is {days} more than a year? -> {Plant.is_older_than_year(days)}")
 
     print("=== Flower")
-    F1 = Flower("Rose",15.0,10,"red")
+    F1 = Flower("Rose", 15.0, 10, "red")
     F1.show()
     statistique(F1)
     print("[asking the rose to grow and bloom]")
@@ -150,7 +160,7 @@ if __name__ == "__main__":
     statistique(F1)
 
     print("=== Tree")
-    T1 = Tree("Oak",200.0,365,5.0)
+    T1 = Tree("Oak", 200.0, 365, 5.0)
     T1.show()
     statistique(T1)
     print("[asking the oak to produce shade]")
@@ -158,7 +168,7 @@ if __name__ == "__main__":
     statistique(T1)
 
     print("=== Seed")
-    S1 = Seed("Sunflower",80.0,45,"yellow")
+    S1 = Seed("Sunflower", 80.0, 45, "yellow")
     S1.show()
     print("[make sunflower grow, age and bloom]")
     S1.grow(90)
