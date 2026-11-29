@@ -71,8 +71,8 @@ class Plant:
     def anonymous(cls) -> "Plant":
         return cls("Unknown plant", 0.0, 0)
 
-    def show_stats(self, name: str) -> None:
-        self._stats.show_stats(name)
+    def show_stats(self) -> None:
+        self._stats.show_stats(self.name)
 
 
 class Flower(Plant):
@@ -139,7 +139,7 @@ class Seed(Flower):
 
 
 def statistique(plant: Plant) -> None:
-    plant.show_stats(plant.name)
+    plant.show_stats()
     if plant.__class__.__name__ == "Tree":
         plant.show_extra_stats()
 
