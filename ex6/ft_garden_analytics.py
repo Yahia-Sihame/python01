@@ -71,6 +71,9 @@ class Plant:
     def anonymous(cls) -> "Plant":
         return cls("Unknown plant", 0.0, 0)
 
+    def show_stats(self, name: str) -> None:
+        self._stats.show_stats(name)
+
 
 class Flower(Plant):
     def __init__(
@@ -136,7 +139,7 @@ class Seed(Flower):
 
 
 def statistique(plant: Plant) -> None:
-    plant._stats.show_stats(plant.name)
+    plant.show_stats(plant.name)
     if plant.__class__.__name__ == "Tree":
         plant.show_extra_stats()
 
@@ -150,34 +153,34 @@ if __name__ == "__main__":
     print(f"is {days} more than a year? -> {Plant.is_older_than_year(days)}")
 
     print("=== Flower")
-    F1 = Flower("Rose", 15.0, 10, "red")
-    F1.show()
-    statistique(F1)
+    f1 = Flower("Rose", 15.0, 10, "red")
+    f1.show()
+    statistique(f1)
     print("[asking the rose to grow and bloom]")
-    F1.grow(8.0)
-    F1.bloom()
-    F1.show()
-    statistique(F1)
+    f1.grow(8.0)
+    f1.bloom()
+    f1.show()
+    statistique(f1)
 
     print("=== Tree")
-    T1 = Tree("Oak", 200.0, 365, 5.0)
-    T1.show()
-    statistique(T1)
+    t1 = Tree("Oak", 200.0, 365, 5.0)
+    t1.show()
+    statistique(t1)
     print("[asking the oak to produce shade]")
-    T1.produce_shade()
-    statistique(T1)
+    t1.produce_shade()
+    statistique(t1)
 
     print("=== Seed")
-    S1 = Seed("Sunflower", 80.0, 45, "yellow")
-    S1.show()
+    s1 = Seed("Sunflower", 80.0, 45, "yellow")
+    s1.show()
     print("[make sunflower grow, age and bloom]")
-    S1.grow(90)
-    S1.bloom()
-    S1.age(20)
-    S1.show()
-    statistique(S1)
+    s1.grow(90)
+    s1.bloom()
+    s1.age(20)
+    s1.show()
+    statistique(s1)
 
     print("=== Anonymous")
-    U1 = Plant.anonymous()
-    U1.show()
-    statistique(U1)
+    u1 = Plant.anonymous()
+    u1.show()
+    statistique(u1)
